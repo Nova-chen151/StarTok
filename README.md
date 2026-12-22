@@ -9,7 +9,7 @@
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-Every_3_Days-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/sync-stars.yml)
 [![LLM](https://img.shields.io/badge/LLM-Any_OpenAI--Compatible-10A37F?style=flat-square)](#llm-provider-presets)
 
-English | [简体中文](README.zh-CN.md) | [Live Output Example](examples/sample_output.md)
+English | [简体中文](README.zh-CN.md) | [Full Real-World Showcase](examples/researchtok_showcase.md) | [Compact Sample (EN)](examples/sample_output.md)
 
 </div>
 
@@ -60,7 +60,7 @@ Every fine-grained topic renders in a clean, compact, zero-wrap table sorted by 
 </tbody>
 </table>
 
-See [examples/sample_output.md](examples/sample_output.md) for a full multi-section sample.
+Explore a **full-scale real-world showcase** rendered from live GitHub Stars in **[examples/researchtok_showcase.md](examples/researchtok_showcase.md)** (8 pillars · 25 modules · 77 fine-grained topics + domain takeaways + pending code-release watchlist), or check the compact English snippet in [examples/sample_output.md](examples/sample_output.md).
 
 ---
 

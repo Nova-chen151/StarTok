@@ -9,7 +9,7 @@
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-每3天自动同步-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/sync-stars.yml)
 [![LLM](https://img.shields.io/badge/LLM-任意_OpenAI_兼容接口-10A37F?style=flat-square)](#常用模型接口速查)
 
-[English](README.md) | 简体中文 | [生成效果示例](examples/sample_output.md)
+[English](README.md) | 简体中文 | [完整真实效果示例](examples/researchtok_showcase.md) | [英文精简示例](examples/sample_output.md)
 
 </div>
 
@@ -60,7 +60,7 @@
 </tbody>
 </table>
 
-完整多板块渲染样例可查看 [examples/sample_output.md](examples/sample_output.md)。
+点击查看 **完整真实效果示例** 👉 **[examples/researchtok_showcase.md](examples/researchtok_showcase.md)**（真实星标全量渲染：8 大板块 · 25 个核心领域 · 77 个精细专题 + 全局洞察 + 领域启示 + 待开源追踪清单），也可查看 [英文精简示例](examples/sample_output.md)。
 
 ---
 
