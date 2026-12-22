@@ -1,0 +1,78 @@
+name: StarTok Auto Sync
+
+on:
+  schedule:
+    # Runs automatically every 3 days at 02:00 UTC (10:00 CST)
+    - cron: '0 2 */3 * *'
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: 'Rebuild full taxonomy & takeaways from scratch via LLM'
+        required: false
+        default: 'false'
+        type: boolean
+      test_llm:
+        description: 'Verify configured LLM API connectivity during this run'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: startok-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Prevent cron from overwriting the upstream StarTok template README itself;
+    # every fork or template clone runs on schedule automatically!
+    if: github.repository != 'Nova-chen151/StarTok' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync GitHub Stars & Regenerate Knowledge Map
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Required only for LLM auto-taxonomy & classification (works with ANY OpenAI-compatible API):
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          # Optional repository variables (Settings -> Secrets and variables -> Actions -> Variables):
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          TARGET_GITHUB_USER: ${{ vars.TARGET_GITHUB_USER }}
+          README_LANG: ${{ vars.README_LANG }}
+          SORT_BY: ${{ vars.SORT_BY }}
+          OUTPUT_FILE: ${{ vars.OUTPUT_FILE }}
+          USER_FOCUS: ${{ vars.USER_FOCUS }}
+          README_TITLE: ${{ vars.README_TITLE }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.bootstrap }}" = "true" ]; then
+            ARGS="$ARGS --bootstrap"
+          fi
+          if [ "${{ inputs.test_llm }}" = "true" ]; then
+            ARGS="$ARGS --test-llm"
+          fi
+          python3 .github/scripts/startok.py $ARGS
+
+      - name: Commit & Push if changed
+        env:
+          OUTPUT_FILE: ${{ vars.OUTPUT_FILE || 'README.md' }}
+        run: |
+          if [ -n "$(git status --porcelain "$OUTPUT_FILE" .github/data/catalog.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$OUTPUT_FILE" .github/data/catalog.json
+            git commit -m "chore(startok): sync GitHub stars & refresh knowledge map"
+            git push
+          else
+            echo "No changes detected; skipping commit."
+          fi
